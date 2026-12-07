@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-07",
   "upstream": "https://github.com/amazon-far/holosoma",
   "workspace_head": "bccd4d7451640a2800ddc77e469d911a84f91994",
-  "note": "Copied files include uncommitted extensions; hashes identify source snapshot. New packaging launchers/metadata are not algorithm changes. Documentation example machine paths were sanitized in the bundle. Curated inputs and saved outputs were added later; per-artifact hashes and historical variants are in samples/catalog.json.",
+  "note": "Copied files include uncommitted extensions; hashes identify source snapshot. New packaging launchers/metadata are not algorithm changes. Documentation example machine paths were sanitized in the bundle. Curated inputs and saved outputs were added later; per-artifact hashes and historical variants are in samples/catalog.json. Expanded to full implementation/module snapshot; BUNDLE_INVENTORY.json records the additional files.",
   "copied_files": {
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
@@ -349,7 +349,7 @@
     "src/holosoma_retargeting/holosoma_retargeting/models/templates/largebox.urdf.jinja": "bad0d9ac5fafb4b96642fe0a85835af291904e42ebcaa688b090ca5420be27aa",
     "src/holosoma_retargeting/holosoma_retargeting/data_utils/prep_single_smplx.py": "68f64b9892a6594001600baed9bf0a3d953ef525dd6b01a6e410ae864d9387ff",
     "src/holosoma_retargeting/holosoma_retargeting/docs/CURRENT_PIPELINE_METHOD_VI.md": "b4b28fed1edb34f1b768293f3aee0fe194f5b909c9a9f1dd214e289eb9202fda",
-    "src/holosoma_retargeting/holosoma_retargeting/docs/CURRENT_PIPELINE_METHOD_VI_FULL.md": "c2d6b360cf18a4791c2ff475cc42b3412425703f199b8229465265123a803d7d",
+    "src/holosoma_retargeting/holosoma_retargeting/docs/CURRENT_PIPELINE_METHOD_VI_FULL.md": "0f9482eb8bc1e01cfb87f4473ad7b94c7457ec9b3f65801432b231f3b7b42fa0",
     "src/holosoma_retargeting/holosoma_retargeting/src/omni_g1_frozen.provenance.json": "c989e3411f69a51b120b7d34669ae372e67599ddf440484d596d858461a3e4e6",
     "src/holosoma_retargeting/holosoma_retargeting/scripts/test_lafan_omni_height_10mm_multiseed.sh": "bce802e7e965c644d9cbec04a9563b011dc87b9d76df324461c25679b1500f53",
     "src/holosoma_retargeting/holosoma_retargeting/scripts/test_lafan_r1_uniform_balance.sh": "d81a42d5b590d6139bdae48608a61ecfede8c6acc50931590bc92cc4e03545f9",
@@ -358,5 +358,6 @@
   "packaging_only_test_fixture_updates": [
     "src/holosoma_retargeting/tests/test_angled_foot_search.py"
   ],
-  "samples_catalog": "samples/catalog.json"
+  "samples_catalog": "samples/catalog.json",
+  "full_source_inventory": "BUNDLE_INVENTORY.json"
 }

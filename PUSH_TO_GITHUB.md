@@ -23,3 +23,16 @@ gh repo create omni_auto_balance --private --source=. --remote=origin --push
 ~~~
 
 Choose one path. Invite your professor to a private repository before sharing its link; a public repository does not require an invitation. Curated samples/inputs and samples/results are explicitly whitelisted; newly generated outputs and policies remain ignored. No GitHub credentials are included.
+
+## Update an already initialized repository
+
+For this full implementation expansion:
+
+~~~bash
+git add .
+git diff --cached --stat
+git commit -m "Include complete workspace modules and functionality"
+git push -u origin main
+~~~
+
+No re-initialization, remote replacement, force push or history rewrite is needed.

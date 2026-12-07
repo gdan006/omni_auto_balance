@@ -53,15 +53,21 @@ dev = ["mypy", "ruff", "pytest"]
 [tool.uv.build-backend]
 module-name = "holosoma_retargeting"
 module-root = ""
-# Deliberately no motion data or learned weights in package globs.
+# Ship the bundled robot descriptions, meshes, motion data, and templates that
+# live inside the module (the old setuptools build shipped none of these — it
+# had no MANIFEST.in or package_data). Covers robot descriptions + meshes
+# (urdf/xml/STL/obj/dae/mtl), motion/weight data (npy/pt/pkl), the urdf jinja
+# template, and the in-module how-to docs.
 source-include = [
- "holosoma_retargeting/models/**/*.STL",
- "holosoma_retargeting/models/**/*.stl",
- "holosoma_retargeting/models/**/*.obj",
- "holosoma_retargeting/models/**/*.dae",
- "holosoma_retargeting/models/**/*.mtl",
- "holosoma_retargeting/models/**/*.xml",
- "holosoma_retargeting/models/**/*.urdf",
- "holosoma_retargeting/models/**/*.jinja",
- "holosoma_retargeting/docs/*.md",
+    "holosoma_retargeting/**/*.STL",
+    "holosoma_retargeting/**/*.obj",
+    "holosoma_retargeting/**/*.dae",
+    "holosoma_retargeting/**/*.mtl",
+    "holosoma_retargeting/**/*.xml",
+    "holosoma_retargeting/**/*.urdf",
+    "holosoma_retargeting/**/*.jinja",
+    "holosoma_retargeting/**/*.npy",
+    "holosoma_retargeting/**/*.pt",
+    "holosoma_retargeting/**/*.pkl",
+    "holosoma_retargeting/**/*.md",
 ]

@@ -1,108 +1,70 @@
 # omni_auto_balance
 
-Research code snapshot of a balance-aware extension to [Amazon FAR Holosoma](https://github.com/amazon-far/holosoma) / [OmniRetarget](https://omniretarget.github.io/).
+Complete implementation snapshot of the local Holosoma workspace, including the current balance-aware retargeting extensions, training, simulation, inference and evaluation code.
 
-**Primary method:** G1, 10 mm sole-clearance admission, independent IK budget per seed. The current R1 uniform-source-scale adapter is included separately. Optional/legacy implementations remain as shared support code; their presence does not mean they are enabled by the main launcher.
+Built on [Amazon FAR Holosoma](https://github.com/amazon-far/holosoma) and [OmniRetarget](https://omniretarget.github.io/). Upstream licenses/notices/citation are retained. Balance extensions are described in [METHOD.md](METHOD.md); original OmniRetarget is not claimed as a new contribution.
 
-## Attribution and scope
+## Modules included
 
-The original OmniRetarget solver is upstream work, not claimed as a new contribution. The G1 baseline is isolated in omni_g1_frozen.py. Balance planning, additional terms and execution checks are described in [METHOD.md](METHOD.md). Upstream LICENSE, NOTICE, THIRD_PARTY_LICENSES and citation are retained, including the existing terms for robot assets.
+| Path | Functions |
+|---|---|
+| src/holosoma_retargeting | All local retarget modules/variants, configs, examples, source adapters, conversion utilities, visualizers, evaluation code and tests |
+| src/holosoma | Training/PPO, environments, managers, rewards/termination, simulators, bridges, robot/scene assets, callbacks and quality/hardware/stability metrics |
+| src/holosoma_inference | Policy inference, SDK/robot interfaces, input controls, configs, ROS services, deployment docs and shipped baseline policies |
+| new_holosoma/holosoma | The second local source checkout used by the paired evaluator, including its C++ inference implementation |
+| scripts | All local setup/source scripts, retarget, replay, training/resume, evaluation, plotting and automation helpers |
+| tests, demo_scripts, docker, docs, .github | Original test infrastructure, demos, container files, documentation and workflow definitions |
+| samples | Curated source inputs plus nominal/Balance outputs for ten cases |
 
-Included: code, G1/R1 descriptions/meshes, tests and method documentation.
+G1, R1, T1, H1 and object/terrain model assets present in the relevant source trees are included. Upstream-shipped demo data and default policy files are retained for their default workflows. Private/local virtual environments, downloaded model weights, experiment checkpoints and generated result collections are not implementation modules; see the explicit boundary in [BUNDLE_SCOPE.md](BUNDLE_SCOPE.md).
 
-Curated source motions and paired nominal/Balance results are now included under samples/; see [the example catalog](samples/README.md). Other motion data, trained checkpoints/ONNX policies, SMPL-X body-model weights, logs, evaluation plots and local environments remain excluded. This package does not train/deploy an RL policy and does not certify dynamic feasibility.
+## Start with the included retarget examples
 
-## Installation
-
-Use Python 3.10 or 3.11 in a fresh environment, from the repository root:
+Install the retarget environment from this repository root:
 
 ~~~bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e "./src/holosoma_retargeting[dev]"
-~~~
 
-PyTorch is an upstream import dependency; CUDA is not needed for the retarget solver. environment-tested.json records versions in the environment used to validate this snapshot; it is not a cross-platform lockfile. Actual checks are reported in VALIDATION.md.
-
-## Try the included paired examples
-
-After installation, run from the repository root:
-
-~~~bash
 python scripts/sample.py list
 python scripts/sample.py replay g1_90_08_stageii
-python scripts/sample.py replay g1_90_08_stageii --variant nominal
 python scripts/sample.py retarget g1_90_08_stageii
-~~~
-
-To skip nominal recomputation for G1:
-
-~~~bash
 python scripts/sample.py retarget g1_90_08_stageii --reuse-nominal
 ~~~
 
-Saved examples remain unchanged; reruns write to ignored outputs/. The catalog distinguishes historical variants from fresh current-pipeline runs and reports convergence flags. No policy weights or SMPL-X model assets are needed to replay or retarget the prepared included inputs.
+Saved samples are not overwritten; reruns write to ignored outputs/. See [samples/README.md](samples/README.md) for actual convergence flags and historical variants, including the separate R1 adapter.
 
-## Supply your own motion
+## Training, simulation and inference
 
-- LAFAN: converted global joint positions NPY, shape (T,22,3), with joint order/coordinate convention expected by the LAFAN loader.
-- SMPL-X: prepared NPZ containing global_joint_positions and height. Raw SMPL-X pose parameters must be converted first; data_utils/prep_single_smplx.py is included.
-- Obtain SMPL-X assets separately under their own license. Body-model weights are not distributed here; included motion samples are listed separately.
+These components retain their original package dependencies and backend-specific environments. Including their source does not install Isaac/MuJoCo Warp, robot SDKs, ROS2 or GPU drivers automatically.
 
-Use absolute data paths below. Relative output paths are resolved from src/holosoma_retargeting/holosoma_retargeting.
+- [Upstream workspace guide](README_UPSTREAM.md)
+- [Training/simulation guide](src/holosoma/README.md)
+- [Inference/deployment guide](src/holosoma_inference/README.md)
+- [Full retargeting guide](src/holosoma_retargeting/README.md)
+- The original environment setup scripts are under scripts/ and new_holosoma/holosoma/scripts/.
 
-## Retarget G1
+The paired evaluator defaults to the bundled new_holosoma/holosoma tree. It still needs its evaluation environment and explicitly supplied matching checkpoints/reference files. User experiment policy weights are not the same as the upstream baseline ONNX files shipped here.
 
-Choose one input format. The folder contains NAME.npy or NAME.npz respectively.
+## Method and provenance
 
-~~~bash
-bash scripts/retarget_g1_balance.sh lafan /absolute/path/to/lafan dance1_subject1
-bash scripts/retarget_g1_balance.sh smplx /absolute/path/to/prepared_smplx 90_08_stageii
-~~~
+- [Balance overview](METHOD.md)
+- [Balance equations, Vietnamese](src/holosoma_retargeting/holosoma_retargeting/docs/CURRENT_PIPELINE_METHOD_VI.md)
+- [Full formula/source audit](src/holosoma_retargeting/holosoma_retargeting/docs/CURRENT_PIPELINE_METHOD_VI_FULL.md)
+- [Implementation coverage and exclusions](BUNDLE_SCOPE.md)
+- BUNDLE_INVENTORY.json: per-file hashes for source/config/asset coverage.
+- SOURCE_MANIFEST.json: earlier focused-package provenance; samples/catalog.json: data/result hashes.
+- [Validation performed](VALIDATION.md)
 
-The launcher solves original nominal Omni once, saves it, then reuses it for Balance. Results go to outputs/g1/NAME in the runtime directory and are ignored by Git.
+## Focused Balance tests
 
-To reuse a compatible nominal file and skip its original solve:
-
-~~~bash
-bash scripts/retarget_g1_balance.sh lafan /absolute/path/to/lafan dance1_subject1 \
-  --resume-retargeted /absolute/path/to/nominal/dance1_subject1.npz
-~~~
-
-Nominal reuse requires matching source, preprocessing, frame count, FPS and robot model/pose layout.
-
-## Replay
+Run in the installed retarget environment:
 
 ~~~bash
-bash scripts/replay_balance.sh g1 /absolute/path/to/output/dance1_subject1.npz
-~~~
-
-CoM/hull and saved feet are displayed. Orange: before Balance; pink: recorded execution target; cyan: actual FK after IK. Saved execution targets are not necessarily raw planner proposals.
-
-## Optional R1 uniform-scale path
-
-R1 uses a distinct nominal initialization and Cartesian point-tracking formulation; it is not the unchanged G1 frozen baseline.
-
-~~~bash
-bash scripts/retarget_r1_balance.sh /absolute/path/to/lafan dance1_subject1 3945
-bash scripts/replay_balance.sh r1 /absolute/path/to/output/dance1_subject1.npz
-~~~
-
-## Documentation and provenance
-
-- [METHOD.md](METHOD.md): English method flow and extension boundary.
-- [Balance formulas and notation, Vietnamese](src/holosoma_retargeting/holosoma_retargeting/docs/CURRENT_PIPELINE_METHOD_VI.md).
-- [Full source audit](src/holosoma_retargeting/holosoma_retargeting/docs/CURRENT_PIPELINE_METHOD_VI_FULL.md).
-- SOURCE_MANIFEST.json identifies copied source/assets by SHA-256. The workspace has local extensions; the upstream HEAD alone does not identify this snapshot.
-- VALIDATION.md reports executed checks and limitations.
-
-## Focused regression checks
-
-After installation, run from the root:
-
-~~~bash
-python -m pytest --rootdir=. --confcutdir=. \
+python -m pytest --rootdir=. \
+  --confcutdir=src/holosoma_retargeting/tests \
   src/holosoma_retargeting/tests/test_multiseed_ik.py \
   src/holosoma_retargeting/tests/test_original_omni_stage_split.py \
   src/holosoma_retargeting/tests/test_angled_foot_search.py \
@@ -111,8 +73,8 @@ python -m pytest --rootdir=. --confcutdir=. \
   src/holosoma_retargeting/tests/test_nearest_feasible_ik.py
 ~~~
 
-These checks do not replace full-motion evaluation.
+The full multi-backend test suite needs the environments described in the upstream guides; it has not been claimed as passing in a single retarget environment.
 
-## GitHub
+## Publish
 
-See [PUSH_TO_GITHUB.md](PUSH_TO_GITHUB.md). Publish to your own repository, not the Amazon upstream remote.
+See [PUSH_TO_GITHUB.md](PUSH_TO_GITHUB.md). New implementation files are explicitly checked against ignore rules so that git add . includes them. Additional user checkpoints/results remain external unless separately selected.

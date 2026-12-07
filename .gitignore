@@ -12,7 +12,6 @@
 *.gif
 *.zip
 *.tar*
-demo_data/
 demo_results*/
 converted_results/
 eval_results/
@@ -41,3 +40,49 @@ dist/
 !/samples/inputs/**/*.npy
 !/samples/inputs/**/*.npz
 !/samples/results/**/*.npz
+
+# Upstream-shipped demo motions, metadata and baseline inference models
+!/new_holosoma/holosoma/src/holosoma/holosoma/data/motions/g1_29dof/whole_body_tracking/motion_crawl_slope.npz
+!/new_holosoma/holosoma/src/holosoma/holosoma/data/motions/g1_29dof/whole_body_tracking/sub3_largebox_003_mj.npz
+!/new_holosoma/holosoma/src/holosoma/holosoma/data/motions/g1_29dof/whole_body_tracking/sub3_largebox_003_mj_w_obj.npz
+!/new_holosoma/holosoma/src/holosoma_inference/holosoma_inference/models/loco/g1_29dof/fastsac_g1_29dof.onnx
+!/new_holosoma/holosoma/src/holosoma_inference/holosoma_inference/models/loco/g1_29dof/ppo_g1_29dof.onnx
+!/new_holosoma/holosoma/src/holosoma_inference/holosoma_inference/models/loco/t1_29dof/fastsac_t1_29dof.onnx
+!/new_holosoma/holosoma/src/holosoma_inference/holosoma_inference/models/loco/t1_29dof/ppo_t1_29dof.onnx
+!/new_holosoma/holosoma/src/holosoma_inference/holosoma_inference/models/wbt/fastsac_g1_29dof_dancing.onnx
+!/new_holosoma/holosoma/src/holosoma_inference/holosoma_inference/models/wbt/ppo_g1_29dof_dancing.onnx
+!/new_holosoma/holosoma/src/holosoma_retargeting/holosoma_retargeting/demo_data/OMOMO_new/sub10_largebox_049.pt
+!/new_holosoma/holosoma/src/holosoma_retargeting/holosoma_retargeting/demo_data/OMOMO_new/sub3_largebox_003.pt
+!/new_holosoma/holosoma/src/holosoma_retargeting/holosoma_retargeting/demo_data/climb/mocap_climb_seq_0/mocap_climb_seq_0_joint_positions_f900-3700.npy
+!/new_holosoma/holosoma/src/holosoma_retargeting/holosoma_retargeting/demo_data/climb/mocap_climb_seq_1/mocap_climb_seq_1_joint_positions_f0-2422.npy
+!/new_holosoma/holosoma/src/holosoma_retargeting/holosoma_retargeting/demo_data/climb/mocap_climb_seq_2/mocap_climb_seq_2_joint_positions_f100-3110.npy
+!/new_holosoma/holosoma/src/holosoma_retargeting/holosoma_retargeting/demo_data/climb/mocap_climb_seq_3/mocap_climb_seq_3_joint_positions_f200-2600.npy
+!/new_holosoma/holosoma/src/holosoma_retargeting/holosoma_retargeting/demo_data/climb/mocap_climb_seq_4/mocap_climb_seq_4_joint_positions_f0-2303.npy
+!/new_holosoma/holosoma/src/holosoma_retargeting/holosoma_retargeting/demo_data/height_dict.pkl
+!/src/holosoma/holosoma/data/motions/g1_29dof/whole_body_tracking/motion_crawl_slope.npz
+!/src/holosoma/holosoma/data/motions/g1_29dof/whole_body_tracking/sub3_largebox_003_mj.npz
+!/src/holosoma/holosoma/data/motions/g1_29dof/whole_body_tracking/sub3_largebox_003_mj_w_obj.npz
+!/src/holosoma_inference/holosoma_inference/models/loco/g1_29dof/fastsac_g1_29dof.onnx
+!/src/holosoma_inference/holosoma_inference/models/loco/g1_29dof/ppo_g1_29dof.onnx
+!/src/holosoma_inference/holosoma_inference/models/loco/t1_29dof/fastsac_t1_29dof.onnx
+!/src/holosoma_inference/holosoma_inference/models/loco/t1_29dof/ppo_t1_29dof.onnx
+!/src/holosoma_inference/holosoma_inference/models/wbt/fastsac_g1_29dof_dancing.onnx
+!/src/holosoma_inference/holosoma_inference/models/wbt/ppo_g1_29dof_dancing.onnx
+!/src/holosoma_retargeting/holosoma_retargeting/demo_data/OMOMO_new/sub10_largebox_049.pt
+!/src/holosoma_retargeting/holosoma_retargeting/demo_data/OMOMO_new/sub3_largebox_003.pt
+!/src/holosoma_retargeting/holosoma_retargeting/demo_data/climb/mocap_climb_seq_0/mocap_climb_seq_0_joint_positions_f900-3700.npy
+!/src/holosoma_retargeting/holosoma_retargeting/demo_data/climb/mocap_climb_seq_1/mocap_climb_seq_1_joint_positions_f0-2422.npy
+!/src/holosoma_retargeting/holosoma_retargeting/demo_data/climb/mocap_climb_seq_2/mocap_climb_seq_2_joint_positions_f100-3110.npy
+!/src/holosoma_retargeting/holosoma_retargeting/demo_data/climb/mocap_climb_seq_3/mocap_climb_seq_3_joint_positions_f200-2600.npy
+!/src/holosoma_retargeting/holosoma_retargeting/demo_data/climb/mocap_climb_seq_4/mocap_climb_seq_4_joint_positions_f0-2303.npy
+!/src/holosoma_retargeting/holosoma_retargeting/demo_data/height_dict.pkl
+
+# Keep downloaded dataset archives and nested Git stores out of the snapshot.
+**/OmniRetarget_Dataset/*.zip
+**/ubisoft-laforge-animation-dataset/**/*.zip
+**/.git/
+
+# Required shipped source/runtime resource.
+!/docker/
+!/docker/thor/
+!/docker/thor/.env.example

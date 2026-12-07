@@ -1,0 +1,39 @@
+repos:
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.11.8
+  hooks:
+  - id: ruff
+    args: [ --fix ]
+  - id: ruff-format
+- repo: https://github.com/pre-commit/mirrors-mypy
+  rev: v1.14.1
+  hooks:
+  - id: mypy
+    pass_filenames: true
+    # Match mypy.ini's Python 3.8 target even when the hook runs on a newer host.
+    additional_dependencies: [pydantic==2.10.6]
+    # This hook runs mypy in an isolated env WITHOUT numpy/torch/warp/mujoco/etc. Those imports
+    # then can't be resolved (import-not-found), and where they degrade to Any they make
+    # load-bearing `# type: ignore`s look unused and typed returns look like Any. Scope these
+    # relaxations to the HOOK only; the authoritative `mypy .` in CI (run in the deps-complete
+    # container) resolves every import and keeps warn_unused_ignores/warn_return_any fully active,
+    # so no real coverage is lost.
+    args: [--ignore-missing-imports, --disable-error-code=unused-ignore, --disable-error-code=no-any-return]
+    exclude: ^(src/holosoma_inference/|src/.*/setup\.py$)
+- repo: https://github.com/pre-commit/mirrors-clang-format
+  rev: v20.1.3
+  hooks:
+  - id: clang-format
+    files: \.(c|cc|cxx|cpp|frag|glsl|h|hpp|hxx|ih|ispc|ipp|java|m|mm|proto|textproto|vert|cu)$
+    exclude: ^generated/.*$
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v5.0.0
+  hooks:
+  - id: end-of-file-fixer
+    # Exclude mesh/material assets, including uppercase extensions such as .STL.
+    exclude: (?i:\.(dae|obj|mtl|stl)$)
+  - id: trailing-whitespace
+    exclude: (?i:\.(dae|obj|mtl|stl)$)
+  - id: mixed-line-ending
+    args: [--fix=lf] # Ensures consistent line endings (LF) and removes CR
+    exclude: (?i:\.(dae|obj|mtl|stl)$)

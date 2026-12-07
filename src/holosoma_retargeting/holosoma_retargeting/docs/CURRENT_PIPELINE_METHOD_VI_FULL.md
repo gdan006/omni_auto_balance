@@ -908,7 +908,7 @@ Các lệnh dưới đây là ví dụ tái lập entry point, không được c
 ### 19.1. G1 LAFAN full pipeline
 
 ```bash
-cd /path/to/omni_auto_balance
+cd /home/dangdz/holosoma
 export CONDA_ENV_NAME=hsretargeting
 source scripts/source_retargeting_setup.sh
 cd src/holosoma_retargeting/holosoma_retargeting
@@ -919,7 +919,7 @@ bash scripts/test_lafan_omni_height_10mm_multiseed.sh dance1_subject1 3945
 ### 19.2. G1 Chunwan không thêm CoM 5 cm
 
 ```bash
-cd /path/to/omni_auto_balance
+cd /home/dangdz/holosoma
 export CONDA_ENV_NAME=hsretargeting
 source scripts/source_retargeting_setup.sh
 
@@ -929,7 +929,7 @@ bash scripts/retarget_chunwan_balance_original.sh 90_08_stageii
 ### 19.3. R1 global uniform scale + Balance
 
 ```bash
-cd /path/to/omni_auto_balance
+cd /home/dangdz/holosoma
 export CONDA_ENV_NAME=hsretargeting
 source scripts/source_retargeting_setup.sh
 cd src/holosoma_retargeting/holosoma_retargeting

@@ -33,3 +33,18 @@ Added 10 saved-result pairs (9 G1, 1 R1), using 9 unique input files, and a samp
 The sample CLI supports list, replay, retarget, nominal reuse for G1 and dry-run command inspection. Source compatibility and replay-loader checks are performed separately from full retarget execution; no new full-motion solve is implied.
 
 Example validation passed: all 10 saved Balance files load through the foot-comparison replay loader; all 9 G1 source/nominal pairs pass the real runner preprocessing and checkpoint loader, intercepted before solving new motion. CLI list and dry-run paths were checked. The R1 rerun entry requires fresh nominal initialization and does not support --reuse-nominal.
+
+
+## Full implementation expansion
+
+The initial focused package has been expanded to include all existing upstream-tracked files from both local source checkouts, together with current local source/configuration additions and runtime assets. BUNDLE_INVENTORY.json records 3,901 copied files. Existing experiment artifacts/virtual environments are outside this inventory.
+
+Checks after expansion:
+- Parsed 1,490 copied Python files; all copied shell scripts passed bash syntax checking.
+- All existing tracked paths from the main source checkout and new_holosoma/holosoma are present.
+- No inventory file remains hidden by the nested Git ignore rules.
+- Required USD scenes, Dockerfiles, CMake templates, ROS resource markers and py.typed files are included.
+- Focused Balance suite: 51 passed again with the retarget test directory used as confcutdir.
+- Every inventory file is below 100 MiB.
+
+The full training/simulator/ROS/SDK/C++ runtime matrix was not executed or built. Environment requirements remain those of each upstream component. This update is prepared locally and has not been committed/pushed by the packaging assistant.
