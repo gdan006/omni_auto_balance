@@ -26,3 +26,4 @@ Omni supplies nominal motion and shared interaction-mesh IK. Balance adds placem
 - OmniHeight retains linearized non-penetration in the solve but omits the additional nonlinear penetration residual from FK rejection; ground-witness checks remain separate.
 - Saving successfully does not mean every event attained containment. Inspect flags, fallback and contact diagnostics.
 - R1 nominal has separate uniform scale/translation fitting and initial grounding; do not treat it as identical to the frozen G1 baseline.
+\n## Included observations\n\nThe paired examples are actual saved outputs, not claims of universal convergence. Consult samples/catalog.json for the recorded convergence flag and historical variant of each case.\n

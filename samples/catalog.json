@@ -1,0 +1,221 @@
+{
+  "description": "Paired source motions and actual saved nominal/Balance outputs. Fresh runs use the current source snapshot; historical variants may differ.",
+  "cases": [
+    {
+      "id": "g1_dance1_subject1",
+      "robot": "g1",
+      "motion": "dance1_subject1",
+      "input_format": "lafan",
+      "frames": 3945,
+      "fps": 30.0,
+      "input": "samples/inputs/lafan/dance1_subject1.npy",
+      "nominal": "samples/results/g1_dance1_subject1/nominal.npz",
+      "balance": "samples/results/g1_dance1_subject1/balance.npz",
+      "historical_variant": "omni_height_10mm_multiseed",
+      "recorded_seed_budget_mode": "independent_per_seed_stop_on_first_accepted",
+      "balance_converged": false,
+      "source_output": "src/holosoma_retargeting/holosoma_retargeting/demo_results/g1/lafan_omni_height_10mm_multiseed/dance1_subject1_omni_height_10mm_multiseed_f0_n3945/dance1_subject1_omni_height_10mm_multiseed_f0_n3945.npz",
+      "encoding": "NPZ containers losslessly recompressed; every NPY member verified byte-identical",
+      "sha256": {
+        "samples/inputs/lafan/dance1_subject1.npy": "6471936e119b198487d5baac2b3b59ae291810c77621d6a92e03684816385913",
+        "samples/results/g1_dance1_subject1/nominal.npz": "105827b1dc251f7db35758c71ea22ac042e0ac7c0f1af45ca371d015c4671169",
+        "samples/results/g1_dance1_subject1/balance.npz": "b9d19330056274b1871b7f8acefa13f8005c7b1b7ed146a1b2ab69544b05bfdb"
+      }
+    },
+    {
+      "id": "g1_dance1_subject2",
+      "robot": "g1",
+      "motion": "dance1_subject2",
+      "input_format": "lafan",
+      "frames": 3945,
+      "fps": 30.0,
+      "input": "samples/inputs/lafan/dance1_subject2.npy",
+      "nominal": "samples/results/g1_dance1_subject2/nominal.npz",
+      "balance": "samples/results/g1_dance1_subject2/balance.npz",
+      "historical_variant": "omni_height_10mm",
+      "recorded_seed_budget_mode": "not_recorded",
+      "balance_converged": false,
+      "source_output": "src/holosoma_retargeting/holosoma_retargeting/demo_results/g1/lafan_omni_height_10mm/dance1_subject2_omni_height_10mm_f0_n3945/dance1_subject2_omni_height_10mm_f0_n3945.npz",
+      "encoding": "NPZ containers losslessly recompressed; every NPY member verified byte-identical",
+      "sha256": {
+        "samples/inputs/lafan/dance1_subject2.npy": "5d1903048a4ecd41358bd3d9030cc65fae9fd43e02d56b9a26e9a70d2bffbc30",
+        "samples/results/g1_dance1_subject2/nominal.npz": "07abe45ffe9ff337502af3b178d9b382b7f2f37bc41cbe99955aab366074b7d6",
+        "samples/results/g1_dance1_subject2/balance.npz": "efe64e5b36587dcce1739131d3a0c232c4ebf2aaf94bf9e5023b33925eb5846a"
+      }
+    },
+    {
+      "id": "g1_dance1_subject3",
+      "robot": "g1",
+      "motion": "dance1_subject3",
+      "input_format": "lafan",
+      "frames": 3945,
+      "fps": 30.0,
+      "input": "samples/inputs/lafan/dance1_subject3.npy",
+      "nominal": "samples/results/g1_dance1_subject3/nominal.npz",
+      "balance": "samples/results/g1_dance1_subject3/balance.npz",
+      "historical_variant": "omni_height_10mm_multiseed",
+      "recorded_seed_budget_mode": "independent_per_seed_stop_on_first_accepted",
+      "balance_converged": false,
+      "source_output": "src/holosoma_retargeting/holosoma_retargeting/demo_results/g1/lafan_omni_height_10mm_multiseed/dance1_subject3_omni_height_10mm_multiseed_f0_n3945/dance1_subject3_omni_height_10mm_multiseed_f0_n3945.npz",
+      "encoding": "NPZ containers losslessly recompressed; every NPY member verified byte-identical",
+      "sha256": {
+        "samples/inputs/lafan/dance1_subject3.npy": "009d8fd6e82d340718925c88afa65483fbb1f57e5204a03e32428d0294416f30",
+        "samples/results/g1_dance1_subject3/nominal.npz": "1e50d571e639272dd331e4cb6d49da265f201a0243ca892ee8b31298eeab3872",
+        "samples/results/g1_dance1_subject3/balance.npz": "dee65828bf73a32ad1578969067e4b283fb0e9d6f6126bce5fe902df3f0626eb"
+      }
+    },
+    {
+      "id": "g1_dance2_subject1",
+      "robot": "g1",
+      "motion": "dance2_subject1",
+      "input_format": "lafan",
+      "frames": 6771,
+      "fps": 30.0,
+      "input": "samples/inputs/lafan/dance2_subject1.npy",
+      "nominal": "samples/results/g1_dance2_subject1/nominal.npz",
+      "balance": "samples/results/g1_dance2_subject1/balance.npz",
+      "historical_variant": "omni_height_10mm",
+      "recorded_seed_budget_mode": "not_recorded",
+      "balance_converged": false,
+      "source_output": "src/holosoma_retargeting/holosoma_retargeting/demo_results/g1/lafan_omni_height_10mm/dance2_subject1_omni_height_10mm_f0_n6771/dance2_subject1_omni_height_10mm_f0_n6771.npz",
+      "encoding": "NPZ containers losslessly recompressed; every NPY member verified byte-identical",
+      "sha256": {
+        "samples/inputs/lafan/dance2_subject1.npy": "7969fae5b118046b97ae5f2bb53efba91ece21ce36b35ab4402a5513cec86a71",
+        "samples/results/g1_dance2_subject1/nominal.npz": "6d45d280d7b8bbe82a8b1204abf6d3a088e37c009decb100263ba97471c3e076",
+        "samples/results/g1_dance2_subject1/balance.npz": "b6f40bf25bf10137df17127c498d1a4d18a171209c24b499810c066007229e90"
+      }
+    },
+    {
+      "id": "g1_dance2_subject2",
+      "robot": "g1",
+      "motion": "dance2_subject2",
+      "input_format": "lafan",
+      "frames": 6771,
+      "fps": 30.0,
+      "input": "samples/inputs/lafan/dance2_subject2.npy",
+      "nominal": "samples/results/g1_dance2_subject2/nominal.npz",
+      "balance": "samples/results/g1_dance2_subject2/balance.npz",
+      "historical_variant": "omni_height_10mm_multiseed",
+      "recorded_seed_budget_mode": "independent_per_seed_stop_on_first_accepted",
+      "balance_converged": false,
+      "source_output": "src/holosoma_retargeting/holosoma_retargeting/demo_results/g1/lafan_omni_height_10mm_multiseed/dance2_subject2_omni_height_10mm_multiseed_f0_n6771/dance2_subject2_omni_height_10mm_multiseed_f0_n6771.npz",
+      "encoding": "NPZ containers losslessly recompressed; every NPY member verified byte-identical",
+      "sha256": {
+        "samples/inputs/lafan/dance2_subject2.npy": "0aade5c8a05c0cff036fddacd34c091fb7ac860484660bac404050ba1458d54a",
+        "samples/results/g1_dance2_subject2/nominal.npz": "c84e8b9f31e1b75e5d09f54c75d1a91b248d519991b97d912332c84d4ce1d9a5",
+        "samples/results/g1_dance2_subject2/balance.npz": "a38784f6e8102f58f704d0e567a8c248b02c3dca33df1f18e7e52eb877836069"
+      }
+    },
+    {
+      "id": "g1_dance2_subject3",
+      "robot": "g1",
+      "motion": "dance2_subject3",
+      "input_format": "lafan",
+      "frames": 6771,
+      "fps": 30.0,
+      "input": "samples/inputs/lafan/dance2_subject3.npy",
+      "nominal": "samples/results/g1_dance2_subject3/nominal.npz",
+      "balance": "samples/results/g1_dance2_subject3/balance.npz",
+      "historical_variant": "omni_height_10mm_multiseed",
+      "recorded_seed_budget_mode": "independent_per_seed_stop_on_first_accepted",
+      "balance_converged": false,
+      "source_output": "src/holosoma_retargeting/holosoma_retargeting/demo_results/g1/lafan_omni_height_10mm_multiseed/dance2_subject3_omni_height_10mm_multiseed_f0_n6771/dance2_subject3_omni_height_10mm_multiseed_f0_n6771.npz",
+      "encoding": "NPZ containers losslessly recompressed; every NPY member verified byte-identical",
+      "sha256": {
+        "samples/inputs/lafan/dance2_subject3.npy": "6a8f1fa97e0c76cf93258b8048992b71c0a1322e91d643cbbedb55ec800214f0",
+        "samples/results/g1_dance2_subject3/nominal.npz": "c931c1dd5d62e173315704b767261946ddcb49d0eed0d5e654c9a132a889aa31",
+        "samples/results/g1_dance2_subject3/balance.npz": "13aaa1d133cd1f6258161e1a6307ddd50d1c7aa467357c59301abe07af4da7f0"
+      }
+    },
+    {
+      "id": "g1_90_08_stageii",
+      "robot": "g1",
+      "motion": "90_08_stageii",
+      "input_format": "smplx",
+      "frames": 169,
+      "fps": 30.0,
+      "input": "samples/inputs/smplx/90_08_stageii.npz",
+      "nominal": "samples/results/g1_90_08_stageii/nominal.npz",
+      "balance": "samples/results/g1_90_08_stageii/balance.npz",
+      "historical_variant": "chunwan_balance_no_5cm",
+      "recorded_seed_budget_mode": "independent_per_seed_stop_on_first_accepted",
+      "balance_converged": false,
+      "source_output": "src/holosoma_retargeting/holosoma_retargeting/demo_results/g1/chunwan_balance/90_08_stageii/90_08_stageii.npz",
+      "encoding": "NPZ containers losslessly recompressed; every NPY member verified byte-identical",
+      "sha256": {
+        "samples/inputs/smplx/90_08_stageii.npz": "79cf576967f4d1c26e8977aaaf72944b1defa4e58f178a9142b0fb12286e15a3",
+        "samples/results/g1_90_08_stageii/nominal.npz": "b4bb7553aa97a431f7c6371bc8fc90c2302766011597d005af9fe322571e9968",
+        "samples/results/g1_90_08_stageii/balance.npz": "ca5c20560e5647986543414b19f66b1ee81a4adbaefa0b5b9d124db8021d9956"
+      }
+    },
+    {
+      "id": "g1_90_15_stageii",
+      "robot": "g1",
+      "motion": "90_15_stageii",
+      "input_format": "smplx",
+      "frames": 298,
+      "fps": 30.0,
+      "input": "samples/inputs/smplx/90_15_stageii.npz",
+      "nominal": "samples/results/g1_90_15_stageii/nominal.npz",
+      "balance": "samples/results/g1_90_15_stageii/balance.npz",
+      "historical_variant": "chunwan_balance_no_5cm",
+      "recorded_seed_budget_mode": "independent_per_seed_stop_on_first_accepted",
+      "balance_converged": false,
+      "source_output": "src/holosoma_retargeting/holosoma_retargeting/demo_results/g1/chunwan_balance/90_15_stageii/90_15_stageii.npz",
+      "encoding": "NPZ containers losslessly recompressed; every NPY member verified byte-identical",
+      "sha256": {
+        "samples/inputs/smplx/90_15_stageii.npz": "e54a5f81b085d3f5b1cf6d6ee0e7990be9a115eefbfcf45f5abf8cbfcf21b476",
+        "samples/results/g1_90_15_stageii/nominal.npz": "79ab172d1ce14b5c749b210ac786618c940b90107233adf0ebf959c71dd36181",
+        "samples/results/g1_90_15_stageii/balance.npz": "9d61445880e08192ab6bf550d92ae395f5a063321d0845c6e38d1c8febf2c283"
+      }
+    },
+    {
+      "id": "g1_85_07_stageii",
+      "robot": "g1",
+      "motion": "85_07_stageii",
+      "input_format": "smplx",
+      "frames": 240,
+      "fps": 30.0,
+      "input": "samples/inputs/smplx/85_07_stageii.npz",
+      "nominal": "samples/results/g1_85_07_stageii/nominal.npz",
+      "balance": "samples/results/g1_85_07_stageii/balance.npz",
+      "historical_variant": "chunwan_balance_no_5cm",
+      "recorded_seed_budget_mode": "independent_per_seed_stop_on_first_accepted",
+      "balance_converged": false,
+      "source_output": "src/holosoma_retargeting/holosoma_retargeting/demo_results/g1/chunwan_balance/85_07_stageii/85_07_stageii.npz",
+      "encoding": "NPZ containers losslessly recompressed; every NPY member verified byte-identical",
+      "sha256": {
+        "samples/inputs/smplx/85_07_stageii.npz": "c1034479d32c609c74f5501780c102e22c12ab76a10c44d930764aa91aa58468",
+        "samples/results/g1_85_07_stageii/nominal.npz": "3ada642d5b1c19e8685654853951a3cd8a95c4f423d0e4bd77d280e51b602b95",
+        "samples/results/g1_85_07_stageii/balance.npz": "20bc1a36742b8fffbe31c14c281a872b248fd57ef2ba4a1d531f2573e2efdc07"
+      }
+    },
+    {
+      "id": "r1_dance1_subject1",
+      "robot": "r1",
+      "motion": "dance1_subject1",
+      "input_format": "lafan",
+      "frames": 3945,
+      "fps": 30.0,
+      "input": "samples/inputs/lafan/dance1_subject1.npy",
+      "nominal": "samples/results/r1_dance1_subject1/nominal.npz",
+      "balance": "samples/results/r1_dance1_subject1/balance.npz",
+      "historical_variant": "r1_nominal_uniform_balance",
+      "recorded_seed_budget_mode": "independent_per_seed_stop_on_first_accepted",
+      "balance_converged": false,
+      "source_output": "src/holosoma_retargeting/holosoma_retargeting/demo_results/r1/nominal_uniform_balance/dance1_subject1_f0_n3945/dance1_subject1.npz",
+      "encoding": "NPZ containers losslessly recompressed; every NPY member verified byte-identical",
+      "sha256": {
+        "samples/inputs/lafan/dance1_subject1.npy": "6471936e119b198487d5baac2b3b59ae291810c77621d6a92e03684816385913",
+        "samples/results/r1_dance1_subject1/nominal.npz": "3f3549deb60043e48eb3116ac7a4bc25bca842b2b393382e57b5ad7be8097a92",
+        "samples/results/r1_dance1_subject1/balance.npz": "a016cba4fa5548eaff01cce60277277b4ba993ebbe1aa1fe7fafa2a9fc9e28c2"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "r1_dance1_subject2",
+      "reason": "Balance output is zero bytes; no valid paired result."
+    }
+  ]
+}

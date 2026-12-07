@@ -2,7 +2,7 @@
   "snapshot_date": "2026-12-07",
   "upstream": "https://github.com/amazon-far/holosoma",
   "workspace_head": "bccd4d7451640a2800ddc77e469d911a84f91994",
-  "note": "Copied files include uncommitted extensions; hashes identify source snapshot. New packaging launchers/metadata are not algorithm changes. Documentation example machine paths were sanitized in the bundle.",
+  "note": "Copied files include uncommitted extensions; hashes identify source snapshot. New packaging launchers/metadata are not algorithm changes. Documentation example machine paths were sanitized in the bundle. Curated inputs and saved outputs were added later; per-artifact hashes and historical variants are in samples/catalog.json.",
   "copied_files": {
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287",
@@ -357,5 +357,6 @@
   },
   "packaging_only_test_fixture_updates": [
     "src/holosoma_retargeting/tests/test_angled_foot_search.py"
-  ]
+  ],
+  "samples_catalog": "samples/catalog.json"
 }

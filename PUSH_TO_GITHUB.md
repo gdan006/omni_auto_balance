@@ -22,4 +22,4 @@ git commit -m "Package current balance-aware retargeting method"
 gh repo create omni_auto_balance --private --source=. --remote=origin --push
 ~~~
 
-Choose one path. Invite your professor to a private repository before sharing its link; a public repository does not require an invitation. Do not force-add ignored datasets, outputs or policies. No GitHub credentials are included.
+Choose one path. Invite your professor to a private repository before sharing its link; a public repository does not require an invitation. Curated samples/inputs and samples/results are explicitly whitelisted; newly generated outputs and policies remain ignored. No GitHub credentials are included.

@@ -12,7 +12,7 @@ Executed using Python 3.11 and the versions in environment-tested.json, with PYT
 - Loaded bundled G1 29-DoF and R1 26-DoF Balance MuJoCo models, including relative mesh assets (nq 36 and 33).
 - Focused tests: **51 passed**, across multiseed IK, original-stage isolation, angled foot search, height admission, contact velocity and nearest-feasible IK.
 - Built holosoma-retargeting as a wheel using pip wheel --no-deps.
-- Audited artifact extensions and per-file sizes: no motion/weights/results files; no individual file exceeds 100 MiB.
+- Initial source-only audit excluded motion/weights/results; no individual file exceeded 100 MiB. Curated examples were added in the supplement below.
 
 ## Packaging-only adaptations
 
@@ -24,4 +24,12 @@ Executed using Python 3.11 and the versions in environment-tested.json, with PYT
 
 ## Not validated
 
-No fresh-environment dependency resolution test, full-motion retarget run, live Viser GUI session, policy training, physical-robot execution or dynamic-feasibility certification was performed. Other included tests were not claimed as passing. No datasets or outputs are distributed, and no GitHub repository was created/pushed.
+No fresh-environment dependency resolution test, full-motion retarget run, live Viser GUI session, policy training, physical-robot execution or dynamic-feasibility certification was performed. Other included tests were not claimed as passing. The initial source-only package did not distribute datasets/outputs. Curated paired examples were subsequently added as described below; this update has not been pushed.
+
+## Curated examples supplement
+
+Added 10 saved-result pairs (9 G1, 1 R1), using 9 unique input files, and a sample CLI. Included nominal checkpoints exactly match qpos_before_balance in the corresponding Balance file. Source/result frame counts and qpos finiteness were checked. All NPZ members were losslessly recompressed and verified against the original member bytes. No file in the curated set reaches 100 MiB; trained policy/body-model weights remain excluded.
+
+The sample CLI supports list, replay, retarget, nominal reuse for G1 and dry-run command inspection. Source compatibility and replay-loader checks are performed separately from full retarget execution; no new full-motion solve is implied.
+
+Example validation passed: all 10 saved Balance files load through the foot-comparison replay loader; all 9 G1 source/nominal pairs pass the real runner preprocessing and checkpoint loader, intercepted before solving new motion. CLI list and dry-run paths were checked. The R1 rerun entry requires fresh nominal initialization and does not support --reuse-nominal.

@@ -10,7 +10,7 @@ The original OmniRetarget solver is upstream work, not claimed as a new contribu
 
 Included: code, G1/R1 descriptions/meshes, tests and method documentation.
 
-Excluded: all motion data, retargeted results, checkpoints/ONNX policies, SMPL-X model weights, logs, evaluation plots and local environments. This package does not train/deploy an RL policy and does not certify dynamic feasibility.
+Curated source motions and paired nominal/Balance results are now included under samples/; see [the example catalog](samples/README.md). Other motion data, trained checkpoints/ONNX policies, SMPL-X body-model weights, logs, evaluation plots and local environments remain excluded. This package does not train/deploy an RL policy and does not certify dynamic feasibility.
 
 ## Installation
 
@@ -25,11 +25,30 @@ python -m pip install -e "./src/holosoma_retargeting[dev]"
 
 PyTorch is an upstream import dependency; CUDA is not needed for the retarget solver. environment-tested.json records versions in the environment used to validate this snapshot; it is not a cross-platform lockfile. Actual checks are reported in VALIDATION.md.
 
+## Try the included paired examples
+
+After installation, run from the repository root:
+
+~~~bash
+python scripts/sample.py list
+python scripts/sample.py replay g1_90_08_stageii
+python scripts/sample.py replay g1_90_08_stageii --variant nominal
+python scripts/sample.py retarget g1_90_08_stageii
+~~~
+
+To skip nominal recomputation for G1:
+
+~~~bash
+python scripts/sample.py retarget g1_90_08_stageii --reuse-nominal
+~~~
+
+Saved examples remain unchanged; reruns write to ignored outputs/. The catalog distinguishes historical variants from fresh current-pipeline runs and reports convergence flags. No policy weights or SMPL-X model assets are needed to replay or retarget the prepared included inputs.
+
 ## Supply your own motion
 
 - LAFAN: converted global joint positions NPY, shape (T,22,3), with joint order/coordinate convention expected by the LAFAN loader.
 - SMPL-X: prepared NPZ containing global_joint_positions and height. Raw SMPL-X pose parameters must be converted first; data_utils/prep_single_smplx.py is included.
-- Obtain SMPL-X assets separately under their own license. No dataset or body-model weights are distributed here.
+- Obtain SMPL-X assets separately under their own license. Body-model weights are not distributed here; included motion samples are listed separately.
 
 Use absolute data paths below. Relative output paths are resolved from src/holosoma_retargeting/holosoma_retargeting.
 

@@ -36,3 +36,8 @@ dist/
 .codex/
 .vscode/
 .DS_Store
+
+# Explicitly curated paired examples are intentionally versioned.
+!/samples/inputs/**/*.npy
+!/samples/inputs/**/*.npz
+!/samples/results/**/*.npz
