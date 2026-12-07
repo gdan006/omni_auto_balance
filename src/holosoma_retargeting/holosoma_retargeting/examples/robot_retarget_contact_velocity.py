@@ -1,0 +1,25 @@
+"""Original Omni -> height-gated contacts -> SOCP -> frame-rate constrained IK."""
+
+import sys
+from dataclasses import dataclass, field
+from functools import partial
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+import tyro
+
+from holosoma_retargeting.examples.robot_retarget_persistent_anchors import PersistentAnchorRetargetingConfig
+from holosoma_retargeting.examples.robot_retarget_smooth_legs import run
+from holosoma_retargeting.src.balance_contact_velocity import ContactVelocityConfig, ContactVelocityRetargeter
+
+
+@dataclass
+class ContactVelocityRetargetingConfig(PersistentAnchorRetargetingConfig):
+    contact_velocity: ContactVelocityConfig = field(default_factory=ContactVelocityConfig)
+
+
+if __name__ == "__main__":
+    cfg = tyro.cli(ContactVelocityRetargetingConfig)
+    run(cfg, balance_retargeter_class=partial(ContactVelocityRetargeter, anchor_config=cfg.anchor,
+                                             contact_velocity=cfg.contact_velocity))

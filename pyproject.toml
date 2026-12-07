@@ -1,0 +1,3 @@
+[tool.pytest.ini_options]
+testpaths = ["src/holosoma_retargeting/tests"]
+addopts = "--import-mode=prepend"

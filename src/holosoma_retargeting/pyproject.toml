@@ -1,0 +1,67 @@
+[build-system]
+requires = ["uv_build>=0.9.9,<0.10"]
+build-backend = "uv_build"
+
+[project]
+name = "holosoma-retargeting"
+version = "0.1.0"
+description = "Retargeting utilities for converting human motions to robot motions."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Amazon FAR Team" }]
+license = { text = "Apache-2.0" }
+keywords = ["humanoid", "robotics", "retargeting", "motion", "smpl", "mocap"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    # Needs to ping numpy to 2.3.5;
+    # reason: later numpy version such as 2.4 will trigger
+    # "TypeError: only 0-dimensional arrays can be converted to Python scalars"
+    # in yourdf/urdf.py::1078 when converting float(q)
+    "numpy==2.3.5",
+    "torch",
+    "tqdm",
+    "scipy",
+    "matplotlib",
+    "plotly",
+    "trimesh",
+    "smplx",
+    "jinja2",
+    "mujoco",
+    "viser",
+    "robot_descriptions",
+    "yourdfpy",
+    "cvxpy",
+    "cma>=4.0",
+    "libigl",
+    "tyro",
+]
+
+[project.optional-dependencies]
+dev = ["mypy", "ruff", "pytest"]
+
+# uv_build packaging. FLAT layout (the holosoma_retargeting/ module lives at the
+# project root, not under src/), so module-root = "". README.md now sits at the
+# project root (moved up from holosoma_retargeting/README.md) so the readme
+# reference resolves and the long description is packaged.
+[tool.uv.build-backend]
+module-name = "holosoma_retargeting"
+module-root = ""
+# Deliberately no motion data or learned weights in package globs.
+source-include = [
+ "holosoma_retargeting/models/**/*.STL",
+ "holosoma_retargeting/models/**/*.stl",
+ "holosoma_retargeting/models/**/*.obj",
+ "holosoma_retargeting/models/**/*.dae",
+ "holosoma_retargeting/models/**/*.mtl",
+ "holosoma_retargeting/models/**/*.xml",
+ "holosoma_retargeting/models/**/*.urdf",
+ "holosoma_retargeting/models/**/*.jinja",
+ "holosoma_retargeting/docs/*.md",
+]

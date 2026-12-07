@@ -1,0 +1,25 @@
+# Push the isolated snapshot
+
+Run in this directory, not in the original Holosoma workspace.
+
+Create an empty GitHub repo named omni_auto_balance in your own account and replace YOUR_USERNAME:
+
+~~~bash
+git init -b main
+git add .
+git diff --cached --stat
+git commit -m "Package current balance-aware retargeting method"
+git remote add origin https://github.com/YOUR_USERNAME/omni_auto_balance.git
+git push -u origin main
+~~~
+
+Alternatively, after gh auth login, use GitHub CLI:
+
+~~~bash
+git init -b main
+git add .
+git commit -m "Package current balance-aware retargeting method"
+gh repo create omni_auto_balance --private --source=. --remote=origin --push
+~~~
+
+Choose one path. Invite your professor to a private repository before sharing its link; a public repository does not require an invitation. Do not force-add ignored datasets, outputs or policies. No GitHub credentials are included.
